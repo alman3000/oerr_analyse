@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.git/
+output/*.csv
+output/*.png
+output/*.txt
+# DB wird als Volume gemountet, nicht ins Image gebacken:
+output/oerr.db
+nginx/ssl/
+.env

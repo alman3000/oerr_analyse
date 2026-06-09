@@ -1,0 +1,55 @@
+=== ÖRR Dauerschleifen-Analyse ===
+
+Analysezeitraum: letzte 60 Tage
+
+--- Top-Wiederholungsformate ---
+                originaltitel       sender  ausstrahlungen  wdh_pro_woche
+                   Tagesschau    Das Erste             123          14.35
+       Tagesschau-Nachrichten tagesschau24              77           8.98
+                  MDR aktuell          MDR              68           7.93
+SWR Aktuell Baden-Württemberg          SWR              65           7.58
+              Sturm der Liebe          ONE              51           5.95
+                   Tagesschau tagesschau24              48           5.60
+    Kikaninchen Schnipselwelt         KiKA              44           5.13
+              phoenix vor ort      Phoenix              42           4.90
+             Dahoam is Dahoam           BR              42           4.90
+                     NDR Info          NDR              40           4.67
+              Hamburg Journal          NDR              39           4.55
+                  WDR aktuell          WDR              38           4.43
+                         BR24           BR              34           3.97
+                 heute Xpress          ZDF              34           3.97
+             Stadt Land Kunst         arte              34           3.97
+
+--- Zombie-Sendungen im aktuellen Programm ---
+             sendung  erstausstrahlung  alter_jahre  sendungen_aktuell
+          Tagesschau              1952           74                370
+          Sportschau              1961           65                 18
+               heute              1963           63                158
+              Tatort              1970           56                 26
+Sendung mit der Maus              1971           55                 22
+      Polizeiruf 110              1971           55                  6
+            Der Alte              1977           49                741
+        SOKO München              1978           48                 27
+         Tagesthemen              1978           48                 26
+   Ein Fall für zwei              1981           45                337
+        SOKO Leipzig              2001           25                 27
+      Rosenheim-Cops              2002           24                 15
+     Sturm der Liebe              2005           21                109
+          Rote Rosen              2006           20                108
+      SOKO Stuttgart              2009           17                 27
+
+--- Gäste-Loops ---
+       name  auftritte avg_abstand_tage  min_abstand_tage
+Olaf Scholz          2             None                 0
+
+Gäste mit < 5 Tagen Mindestabstand zwischen Auftritten:
+['Olaf Scholz']
+
+--- Themen-Frequenz (Sendungen/Tag im Peak) ---
+  Migration: Peak=9, Ø=2.9/Tag
+  Klima: Peak=10, Ø=5.8/Tag
+  Wirtschaft: Peak=32, Ø=22.4/Tag
+  Ukraine: Peak=15, Ø=6.2/Tag
+  Gesundheit: Peak=24, Ø=15.1/Tag
+  Rente: Peak=2, Ø=1.4/Tag
+  Wohnungsnot: Peak=4, Ø=2.5/Tag

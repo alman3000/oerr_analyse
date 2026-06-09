@@ -1,0 +1,29 @@
+=== ÖRR Zielgruppen-Analyse ===
+
+--- Sendezeit nach Zielgruppe ---
+               zielgruppe  minuten  stunden  anteil_%
+        Best Ager (50-64)    71334   1188.9      28.3
+ Junge Erwachsene (18-34)    68792   1146.5      27.3
+  Mittleres Alter (35-49)    51626    860.4      20.5
+Kinder/Jugendliche (0-17)    32006    533.4      12.7
+           Senioren (65+)    28533    475.6      11.3
+
+--- Über-/Unterrepräsentation ---
+               zielgruppe  anteil_%  bev_%  differenz_%
+           Senioren (65+)      11.3   22.0        -10.7
+Kinder/Jugendliche (0-17)      12.7   18.0         -5.3
+  Mittleres Alter (35-49)      20.5   19.5          1.0
+        Best Ager (50-64)      28.3   21.5          6.8
+ Junge Erwachsene (18-34)      27.3   19.0          8.3
+
+STARK ÜBERREPRÄSENTIERT (+5pp): Best Ager (50-64), Junge Erwachsene (18-34)
+STARK UNTERREPRÄSENTIERT (-5pp): Senioren (65+), Kinder/Jugendliche (0-17)
+
+
+--- Primetime-Analyse ---
+               zielgruppe  primetime_sendungen  gesamt_sendungen  primetime_quote_%
+  Mittleres Alter (35-49)                  210              1493               14.1
+           Senioren (65+)                  163               668               24.4
+ Junge Erwachsene (18-34)                  160              1634                9.8
+        Best Ager (50-64)                   60              1471                4.1
+Kinder/Jugendliche (0-17)                   15               999                1.5

@@ -1,0 +1,25 @@
+=== ÖRR Programm-Analyse ===
+
+Analysezeitraum: letzte 30 Tage
+Gesamt-Sendungen: 6265
+Davon Talkshows: 42
+
+--- Parteipolitiker-Nennungen ---
+ Partei  Nennungen
+    SPD          2
+CDU/CSU          1
+  Grüne          1
+
+Ungleichgewichts-Faktor: SPD wird 2.0x häufiger genannt als Grüne
+
+--- Themenverteilung ---
+                  Thema  Sendungen
+              Sonstiges       3180
+ Internationale Politik       2413
+               Soziales        395
+             Wirtschaft        331
+             Gesundheit        255
+Sicherheit/Kriminalität        161
+           Klima/Umwelt         99
+       Ukraine/Russland         97
+         Migration/Asyl         12

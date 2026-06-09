@@ -1,0 +1,110 @@
+services:
+
+  # ─────────────────────────────────────────────
+  # Streamlit Webapp
+  # ─────────────────────────────────────────────
+  webapp:
+    build: .
+    container_name: oerr_webapp
+    restart: unless-stopped
+    volumes:
+      - oerr_data:/app/output      # SQLite-DB persistent
+      - ./output:/app/output       # lokaler Sync optional (dev)
+    environment:
+      - XMLTV_PFAD=/app/output/epg.xml
+      - TZ=Europe/Berlin
+    networks:
+      - oerr_net
+    # Nur intern erreichbar – nginx macht den Außenzugang
+
+  # ─────────────────────────────────────────────
+  # Scheduler: automatisches Daten-Update
+  # ─────────────────────────────────────────────
+  # Zeitplan:
+  #   Mo 05:00  XMLTV von XMLTV_URL laden (wöchentlich)
+  #   tägl 06:00  Tagesschau-Artikel + ARD-Scraping
+  # ─────────────────────────────────────────────
+  scheduler:
+    build: .
+    container_name: oerr_scheduler
+    restart: unless-stopped
+    volumes:
+      - oerr_data:/app/output
+    environment:
+      - TZ=Europe/Berlin
+      - XMLTV_URL=https://xmltv.info/de/epg.xml
+    networks:
+      - oerr_net
+    command: >
+      sh -c "
+        echo '[Scheduler] gestartet';
+        LAST_XMLTV='';
+        while true; do
+          NOW_DAY=$$(date +%u);
+          NOW_HOUR=$$(date +%H%M);
+          TODAY=$$(date +%Y-%m-%d);
+
+          if [ \"$$NOW_DAY\" = '1' ] && [ \"$$NOW_HOUR\" = '0500' ] && [ \"$$LAST_XMLTV\" != \"$$TODAY\" ]; then
+            echo \"[$$(date)] XMLTV-Update (wöchentlich)...\";
+            python fetch.py xmltv;
+            LAST_XMLTV=$$TODAY;
+            sleep 60;
+
+          elif [ \"$$NOW_HOUR\" = '0600' ]; then
+            echo \"[$$(date)] Tages-Update (täglich)...\";
+            python fetch.py ts;
+            python fetch.py ard;
+            sleep 60;
+
+          else
+            sleep 30;
+          fi;
+        done
+      "
+
+  # ─────────────────────────────────────────────
+  # Nginx Reverse Proxy
+  # ─────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: oerr_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro          # SSL-Zertifikate (Certbot)
+      - certbot_www:/var/www/certbot:ro
+    networks:
+      - oerr_net
+    depends_on:
+      - webapp
+
+  # ─────────────────────────────────────────────
+  # Certbot für Let's Encrypt SSL
+  # ─────────────────────────────────────────────
+  certbot:
+    image: certbot/certbot:latest
+    container_name: oerr_certbot
+    volumes:
+      - ./nginx/ssl:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    # Manuell ausführen:
+    #   docker compose run certbot certonly --webroot \
+    #     --webroot-path=/var/www/certbot \
+    #     -d DEINE-DOMAIN.de --email deine@email.de --agree-tos
+    entrypoint: >
+      sh -c "trap exit TERM;
+             while :; do
+               certbot renew --quiet --webroot --webroot-path=/var/www/certbot;
+               sleep 12h & wait $${!};
+             done"
+
+volumes:
+  oerr_data:
+  certbot_www:
+
+networks:
+  oerr_net:
+    driver: bridge
